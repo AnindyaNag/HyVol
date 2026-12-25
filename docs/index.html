@@ -118,7 +118,7 @@
     </figure>
     <figure class="reveal fit hg hgm">
       <img src="static/img/hypergraph_matrix.png" alt="The same four clips in matrix form: (1) caption similarity C = TTᵀ, (2) top-k per row S with k = 2, (3) mutual picks N = S ⊙ Sᵀ, (4) the incidence matrix H = [H_doc ‖ H_sem] with document and semantic edges; clip 3's missing subtitle is an empty row.">
-      <figcaption>The same four clips in matrix form: caption similarity <i>C</i>, top-<i>k</i> per row, mutual picks, and the incidence matrix <i>H</i> = [<i>H</i><sub>doc</sub> ‖ <i>H</i><sub>sem</sub>]. A missing view is simply an empty row.</figcaption>
+      <figcaption>The same four clips in matrix form: caption similarity <i>C</i>, top-<i>k</i> per row, mutual picks, and the incidence matrix <span class="nw"><i>H</i> = [<i>H</i><sub>doc</sub> ‖ <i>H</i><sub>sem</sub>]</span>. A missing view is simply an empty row.</figcaption>
     </figure>
     <div class="steps">
       <div class="step reveal"><h3><span class="tag doc"></span>Document edges</h3><p>Join the observed views of one clip. Absent views are left unconnected.</p></div>
@@ -128,7 +128,7 @@
     </div>
     <figure class="reveal">
       <img src="static/img/method.png" alt="HyVol architecture: encoders and projections per view, a batch hypergraph over candidate modalities built from caption queries, gated hypergraph refinement, and the Gramian volume loss.">
-      <figcaption><b>Overview.</b> Caption features (stop-gradient) build semantic hyperedges; gated hypergraph refinement corrects the view embeddings; the original Gramian-volume loss is applied to the refined embeddings. The same construction works for GRAM and HyperGRAM.</figcaption>
+      <figcaption><b>Overview.</b> <span class="zoomhint">(click the figure to enlarge)</span> Caption features (stop-gradient) build semantic hyperedges; gated hypergraph refinement corrects the view embeddings; the original Gramian-volume loss is applied to the refined embeddings. The same construction works for GRAM and HyperGRAM.</figcaption>
     </figure>
   </div>
 </section>
@@ -316,6 +316,13 @@ function copyBib(b){const t=b.parentElement.querySelector('code').innerText.trim
 </script>
 <script>
 {const tb=document.getElementById('restabs');if(tb){const bs=tb.querySelectorAll('[role=tab]');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.t).hidden=x!==b})}))}}
+</script>
+<div id="lb" class="lb" hidden><img alt=""><button aria-label="Close">×</button></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('#method figure img,#problem figure img,#results figure img,#missing figure img,#topk figure img').forEach(function(i){i.classList.add('zoomable');i.addEventListener('click',function(){im.src=i.src;im.alt=i.alt;lb.hidden=false;document.body.style.overflow='hidden';});});
+function close(){lb.hidden=true;document.body.style.overflow='';}
+lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
 </script>
 </body>
 </html>
