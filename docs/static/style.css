@@ -313,3 +313,5 @@ section>.wrap>figure.fit.hg img{width:100%;height:auto}
 @media (max-width:720px){.lg-label{width:auto;flex-basis:100%}}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:32px}}
 @media (max-width:520px){.seg{flex-wrap:wrap;border-radius:16px}.seg .btn{flex:1 1 45%;justify-content:center}.seg .btn:nth-child(3){border-left:0}.seg .btn:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}}
+.title-link{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s}
+.title-link:hover{text-decoration:none;background-size:100% 2px}
