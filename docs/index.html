@@ -18,14 +18,17 @@
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark">HV</span> HyVol</a>
     <nav class="navlinks">
-      <a href="#abstract">Abstract</a>
+      <a href="#glance">Overview</a>
       <a href="#problem">Motivation</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
+      <a href="#missing">Missing views</a>
+      <a href="#topk">Choice of k</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
   </div>
@@ -78,9 +81,22 @@
 
 
 
+<section id="glance">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>The paper in three steps</h2></div>
+    <div class="glance reveal">
+      <a class="g-card g-prob" href="#problem"><div class="g-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Problem</span></div><p>Volume-based retrieval scores each clip <b>alone</b>. A noisy or missing view hurts the score, and related clips are only pushed apart as negatives.</p><span class="g-more">Motivation →</span></a>
+      <div class="g-arrow" aria-hidden="true">→</div>
+      <a class="g-card g-idea" href="#method"><div class="g-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M7.8 8.4l3 6.6M16.2 8.4l-3 6.6M8.2 7h7.6"/></svg><span>Idea</span></div><p>During training, a <b>hypergraph</b> joins each clip's own views and clips whose captions are mutual top-<i>k</i> neighbours, and refines the embeddings before the volume loss.</p><span class="g-more">Method →</span></a>
+      <div class="g-arrow" aria-hidden="true">→</div>
+      <a class="g-card g-res" href="#results"><div class="g-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 16V11M12 16V6M17 16V9"/></svg><span>Result</span></div><p>R@1 rises on <b>all five</b> retrieval benchmarks for GRAM and HyperGRAM (up to +8.3). The hypergraph is removed after training, so test-time cost is unchanged.</p><span class="g-more">Results →</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="abstract">
   <div class="wrap">
-    <div class="sec-head"><h2>Abstract</h2></div>
+    <div class="sec-head"><span class="num">02</span><h2>Abstract</h2></div>
     <div class="card abstract reveal">
       <p>Volume-based multimodal retrieval jointly scores a text query with a candidate's video, audio, and subtitle embeddings. While this approach captures higher-order within-candidate alignment, the score remains candidate-local, and semantically related training samples primarily serve as contrastive negatives. This work introduces Hypergraph-Regularized Gramian Volumes (<b>HyVol</b>), a training-time module that incorporates these semantic relations prior to evaluating the original volume loss. Document hyperedges connect the observed modalities of each candidate, whereas semantic hyperedges link candidates whose detached captions are mutual top-<i>k</i> neighbors. A shallow gated hypergraph network applies residual corrections to the modality embeddings. Presence masks exclude unavailable streams from message passing, and identity padding preserves the determinant of the observed Gram submatrix without feature imputation. As refinement operates on embeddings rather than scores, the same construction applies to both GRAM and HyperGRAM. We remove the hypergraph after training, leaving the backbone-only architecture, original scoring function, and retrieval cost unchanged. We train both backbones on a 150K-clip subset of VAST-27M and evaluate zero-shot performance on six benchmarks. Under the paired protocol, HyVol improves R@1 across all five retrieval benchmarks, with video-to-text gains reaching +8.3 on MSR-VTT and +7.6 on VATEX. Under missing-modality masking, the V2T margin remains positive in all experimental settings, although the T2V margin becomes slightly negative in four.</p>
     </div>
@@ -91,7 +107,7 @@
 
 <section id="problem" class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>Motivation: same event, but each clip is scored alone</h2></div>
+    <div class="sec-head"><span class="num">03</span><h2>Motivation: same event, but each clip is scored alone</h2></div>
     <div class="two">
       <div class="reveal">
         <p>GRAM and HyperGRAM score a caption against all views of a clip at once. Think of each view as an arrow: if the arrows point in different directions, the volume they span is large and the alignment is weak; after training they point the same way and the volume is small.</p>
@@ -115,7 +131,7 @@
 
 <section id="method">
   <div class="wrap">
-    <div class="sec-head"><h2>A hypergraph used only during training</h2></div>
+    <div class="sec-head"><span class="num">04</span><h2>A hypergraph used only during training</h2></div>
     <p class="lead">HyVol shares information within a clip and across related clips before the volume loss, then disappears at test time.</p>
     <figure class="reveal fit hg">
       <img src="static/img/hypergraph.png" alt="Clips 1 to 3 share a caption theme and are joined by two semantic hyperedges; clip 4 is unrelated and has no link. Each clip's video, audio and subtitle form a document hyperedge; clip 2 has noisy audio and clip 3 has no subtitles.">
@@ -139,7 +155,7 @@
 
 <section id="results" class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>Zero-shot results: R@1 rises on all five retrieval benchmarks</h2></div>
+    <div class="sec-head"><span class="num">05</span><h2>Zero-shot results: R@1 rises on all five retrieval benchmarks</h2></div>
     <p class="lead">Both backbones are trained on a 150K-clip subset of VAST-27M with identical encoders, data and schedule, with and without HyVol.</p>
     <figure class="reveal fit">
       <img src="static/img/gains.png" alt="Bar charts of R@1 gains over GRAM and HyperGRAM on MSR-VTT, DiDeMo, ActivityNet, VATEX and AudioCaps; every bar is positive.">
@@ -237,7 +253,7 @@
 
 <section id="missing">
   <div class="wrap">
-    <div class="sec-head"><h2>Missing modalities: the V2T gain stays positive</h2></div>
+    <div class="sec-head"><span class="num">06</span><h2>Missing modalities: the V2T gain stays positive</h2></div>
     <p class="lead">One random view is removed from 0–90% of gallery clips, with the same masks for both models. The video → text gain over GRAM stays above zero in all 20 settings; text → video dips slightly below zero in four.</p>
     <figure class="reveal fit">
       <img src="static/img/missing.png" alt="R@1 gain over GRAM as the share of gallery clips missing one modality grows from 0 to 90 percent, on MSR-VTT, DiDeMo, ActivityNet and VATEX.">
@@ -264,7 +280,7 @@
 
 <section id="topk" class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>Neighbourhood size: <i>k</i> = 12 is best on average</h2></div>
+    <div class="sec-head"><span class="num">07</span><h2>Neighbourhood size: <i>k</i> = 12 is best on average</h2></div>
     <p class="lead">Too few neighbours share little; too many bring in unrelated clips. From <i>k</i> = 4 to 12, V2T R@1 rises by up to 8.3 points (ActivityNet); <i>k</i> = 16 brings no further gain on average.</p>
     <figure class="reveal fit">
       <img src="static/img/topk.png" alt="Change in R@1 relative to k = 4 for k = 4, 8, 12 and 16, for text to video and video to text.">
@@ -275,7 +291,7 @@
 
 <section id="bibtex" class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>BibTeX</h2></div>
+    <div class="sec-head"><span class="num">08</span><h2>BibTeX</h2></div>
     <div class="bibtex reveal">
       <button onclick="copyBib(this)">Copy</button>
 <pre><code>@inproceedings{nag2027hyvol,
@@ -294,7 +310,7 @@
 
 <section id="ack">
   <div class="wrap">
-    <div class="sec-head"><h2>Acknowledgements</h2></div>
+    <div class="sec-head"><span class="num">09</span><h2>Acknowledgements</h2></div>
     <div class="two" style="grid-template-columns:1fr auto">
       <ul class="ack">
         <li>This work was supported by the European Union's Horizon Europe research and innovation programme under the Marie Skłodowska-Curie grant agreement No. 101205348 (CASPER).</li>
@@ -333,6 +349,14 @@ function copyBib(b){const t=b.parentElement.querySelector('code').innerText.trim
 document.querySelectorAll('#method figure img,#problem figure img,#results figure img,#missing figure img,#topk figure img').forEach(function(i){i.classList.add('zoomable');i.addEventListener('click',function(){im.src=i.src;im.alt=i.alt;lb.hidden=false;document.body.style.overflow='hidden';});});
 function close(){lb.hidden=true;document.body.style.overflow='';}
 lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
+</script>
+<script>
+(function(){var bar=document.querySelector('.progress span'),links=[...document.querySelectorAll('.navlinks a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function upd(){var h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.width=(max>0?100*scrollY/max:0)+'%';
+var cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*0.35)cur=i});
+links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+var act=links[cur];if(act&&innerWidth<=820){var nv=act.parentElement;var l=act.offsetLeft-nv.clientWidth/2+act.clientWidth/2;if(Math.abs(nv.scrollLeft-l)>40)nv.scrollTo({left:l,behavior:'smooth'})}}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
